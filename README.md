@@ -22,5 +22,8 @@ Ngoài lộ trình còn có 27 chuyên đề ngữ pháp (5 chương, theo sách
 - Tiến độ lưu trên trình duyệt (localStorage)
 
 ## Cấu trúc
-Toàn bộ dữ liệu được nén (gzip + base64) bên trong `index.html`, nên trang chạy tĩnh, không cần backend.
-Muốn cập nhật dữ liệu: đọc lại các file Word nguồn, dựng lại `index.html` rồi push.
+- `index.html` (~90 KB): giao diện + mục lục tất cả bài (nhúng sẵn), mở trang gần như tức thì.
+- `data/A1.json.gz` … `data/C2.json.gz`: câu và giải thích của từng cấp, chỉ tải khi học viên vào cấp đó.
+
+Trang tĩnh, không cần backend. Phải mở qua web (GitHub Pages / máy chủ), không mở trực tiếp file trên máy.
+Muốn cập nhật dữ liệu: đọc lại các file Word nguồn, dựng lại `index.html` + `data/` rồi push.
