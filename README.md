@@ -19,6 +19,9 @@ Ngoài lộ trình còn có 27 chuyên đề ngữ pháp (5 chương, theo sách
 - Chấm từng từ khi gõ, không phân biệt hoa thường và dấu câu
 - Giải thích ngữ pháp mở sau khi gõ xong mỗi câu
 - Gợi ý từng từ (`Tab`), danh sách **Câu hay sai** để ôn lại
+- **Shadowing**: nghe giọng mẫu (chữ chạy theo từng từ), ghi âm tối đa 30 giây, nghe lại giọng mình,
+  chấm điểm phát âm từng từ bằng nhận dạng giọng nói (Chrome / Edge), tự động phát cả bài, lặp câu, tốc độ 0,8x–1,2x
+- Bấm vào bài nhỏ để chọn cách học: **Gõ câu** hoặc **Shadowing**
 - Tiến độ lưu trên trình duyệt (localStorage)
 
 ## Cấu trúc
