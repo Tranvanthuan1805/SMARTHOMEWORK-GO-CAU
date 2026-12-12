@@ -730,6 +730,133 @@ h1,h2,.hero h1,.sec-h h2,.pr-title h1,.xf-t h2,.mbox h2{font-weight:700}
   .mt-pill{height:38px;padding:0 12px;font-size:15px}
 }
 @media (max-width:380px){.mt-name{display:none}.tabbar a,.tabbar button{font-size:11.5px}.road .lvcard h3{font-size:18px}}
+/* ---------- Màn luyện kiểu mới (thanh trên, chữ giữa, phím tắt dưới) ---------- */
+.hid{display:none!important}
+body.full .side{display:flex!important;position:fixed;left:0;top:0;bottom:0;height:auto;width:280px;z-index:46;border-radius:0 22px 22px 0;transform:translateX(-105%);transition:transform .35s var(--ease)}
+body.full .side.open{transform:none;box-shadow:20px 0 40px -20px rgba(40,35,25,.35)}
+body.full .pr-top{flex-wrap:nowrap;gap:10px;padding:10px 12px;border-radius:22px;box-shadow:0 5px 0 #b9cde6,var(--sh)}
+body.full .pr-top .back{height:46px;border-radius:14px;padding:0 16px;font-size:14.5px;box-shadow:0 2px 0 #c7d8ec}
+.ibtn.tb{width:46px;height:46px;border-radius:14px;border-color:#fff;box-shadow:0 2px 0 #c7d8ec}
+.ibtn.tb svg{width:20px;height:20px}
+body.full .pr-title{min-width:0;flex:1 1 auto;padding-left:4px}
+body.full .pr-title small{display:block;font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.full .pr-title small a{color:inherit}
+body.full .pr-title small a:hover{text-decoration:underline}
+body.full .pr-title h1{font-size:28px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.full .pr-meta{flex:none;gap:10px;margin-left:auto}
+.hpos{min-width:260px}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hrow>span:first-child{font-size:16px}
+.hrow>span:first-child b{font-size:16px}
+.hdone{font-size:13px;color:var(--ink-2)}
+.hbar{display:block;height:8px;border-radius:9px;background:#fff;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .4s var(--ease)}
+body.full .htime{height:46px;padding:0 14px;border-radius:14px;background:#c7d8ec;font-size:18px}
+body.full .htime b{font-variant-numeric:tabular-nums;font-weight:700}
+#bPause.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+body.full .type-card{padding:22px 30px 24px;border-radius:26px;box-shadow:0 6px 0 #c7d8ec,var(--sh)}
+body.full .type-card::before{display:none}
+body.full .tc-head{position:absolute;top:-14px;right:22px;z-index:2}
+body.full .tc-tools{display:none}
+body.full .stc{gap:0}
+.stc-c{transition:transform .2s var(--ease)}
+body.full .stc-c{width:100px;height:100px;border:5px solid #fff;box-shadow:0 4px 12px -4px rgba(40,60,100,.35);background:#6f9ad3}
+body.full .stc-c b{font-size:28px;font-weight:700}
+body.full .stc-c small{font-size:10.5px;letter-spacing:.04em}
+body.full .stc-c.acc{margin-left:-6px;background:#cfe0f3;color:var(--ink);border-color:#fff}
+body.full .stc-c.pop{transform:scale(1.08)}
+body.full .pr-modes{align-self:flex-start}
+.csel.lm{background:var(--blue-bg);border-color:#c7d8ec;color:var(--ink)}
+body.full .csel{height:42px;border-radius:14px;padding:0 14px;font-size:15px}
+.stage-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 0 10px;min-height:300px}
+body.full .stages{margin:0 0 14px;justify-content:center}
+body.full .stages .sg-j,body.full .stages .sg:not(.on){display:none}
+body.full .stages .sg.on{padding:3px 14px;background:var(--blue-bg);border-color:#c7d8ec;color:var(--blue);font-size:14px;font-weight:600}
+body.full .stages .sg.on b{display:none}
+body.full .words{font-size:48px;margin:0 auto;line-height:1.25;font-weight:500;gap:6px 14px}
+body.full .words.annot{gap:16px 16px}
+.w.ghost{color:#b9b3a8}
+.w .tp{color:var(--ink);font-weight:inherit}
+.w.cur .tp{color:var(--blue)}
+body.full .prompt{margin-top:10px;padding-top:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+body.full .prompt .lbl{display:none}
+body.full .prompt>.pw,body.full .prompt>.vi{font-size:40px;font-weight:400;color:var(--ink-2);line-height:1.3}
+body.full .prompt>.vi{font-size:28px}
+body.full .prompt .prow{margin-top:6px}
+body.full .inp{width:min(560px,100%);margin:26px auto 0;background:transparent;border:0;border-bottom:2px solid #d9c7a8;border-radius:0;padding:0;box-shadow:none}
+body.full .inp:focus-within{border-color:var(--blue-2);box-shadow:none}
+body.full .inp input{text-align:center;font-size:22px;height:46px;background:transparent}
+body.full .inp input::placeholder{color:#c4bcae;font-size:16px}
+body.full .inp .send{display:none}
+body.full .kfoot{margin-top:0;padding-top:16px}
+body.full .ktip{font-size:14px;padding:8px 18px;background:var(--blue-bg);color:var(--ink)}
+body.full .kb{height:52px;padding:0 18px;border-radius:16px;font-size:15px;font-weight:600;color:var(--ink);border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line)}
+body.full .kb kbd{font-size:13px;padding:2px 7px;border-radius:7px}
+body.full .kb.nav{width:52px;padding:0;border-radius:50%}
+body.full .kb.nav svg{width:20px;height:20px}
+body.full .kb.main{border:2px solid var(--blue);color:var(--blue);background:#fff;box-shadow:0 3px 0 var(--blue-bg),0 0 0 3px var(--blue-soft)}
+body.full .kb.kex{color:#fff;border-color:#f08a3c;box-shadow:0 3px 0 #c2662a}
+body.full .kb.khint{display:none}
+.pz{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:rgba(251,248,242,.86);backdrop-filter:blur(3px);border-radius:inherit}
+.pz.show{display:grid;animation:enter .25s var(--ease)}
+.pz-b{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pz-b b{font-size:24px}
+.pz-b small{color:var(--ink-2);font-size:14px;margin-bottom:6px}
+.pz-b .btn svg{width:16px;height:16px}
+.lsd{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:47;background:var(--panel);border-radius:22px 0 0 22px;box-shadow:-20px 0 40px -20px rgba(40,35,25,.35);transform:translateX(105%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
+.lsd.open{transform:none}
+.lsd-h{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 10px;font-size:17px}
+.lsd-l{flex:1;overflow:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:6px}
+.lsd-l button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:14px;line-height:1.4}
+.lsd-l button:hover{border-color:var(--blue-2)}
+.lsd-l .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#ece4d4;color:var(--ink-2)}
+.lsd-l .n svg{width:14px;height:14px}
+.lsd-l .ok .n{background:var(--ok);color:#fff}
+.lsd-l .bad .n{background:var(--bad-bg);color:var(--bad)}
+.lsd-l .cur{border-color:var(--blue);background:var(--blue-soft)}
+.lsd-l .cur .n{background:var(--blue);color:#fff}
+@media (max-width:1100px){.hpos{min-width:180px}body.full .pr-title h1{font-size:24px}}
+@media (max-width:900px){
+  body.full .pr-top{flex-wrap:wrap;row-gap:10px}
+  body.full .pr-title{order:5;flex:1 1 100%;padding-left:2px}
+  body.full .pr-meta{order:6;margin-left:0;width:100%;justify-content:flex-start}
+  body.full .pr-meta .hpos{flex:1;min-width:0}
+  body.full .pr-top .back .bk-t{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+  body.full .pr-title h1{font-size:22px}
+  body.full .type-card{padding:18px 16px 18px;margin-top:6px}
+  body.full .tc-head{top:-10px;right:12px}
+  body.full .stc-c{width:70px;height:70px;border-width:4px}
+  body.full .stc-c b{font-size:20px}
+  body.full .stc-c small{font-size:8px}
+  body.full .words{font-size:34px}
+  body.full .prompt>.pw{font-size:28px}
+  body.full .prompt>.vi{font-size:20px}
+  body.full .kb.khint{display:flex}
+  .stage-c{min-height:240px;padding-top:30px}
+}
+@media (max-width:560px){
+  body.full .pr-top{padding:8px;gap:8px}
+  body.full .pr-top .back{padding:0 12px;height:44px}
+  body.full .pr-top .back .bk-t{display:none}
+  .ibtn.tb{width:42px;height:42px;border-radius:12px}
+  body.full .htime{height:42px;padding:0 10px;font-size:15px}
+  body.full .pr-meta{gap:6px}
+  body.full .hdone{display:none}
+  body.full .pr-title small{font-size:12px}
+  body.full .pr-title h1{font-size:20px;white-space:normal}
+  body.full .csel{height:38px;font-size:13.5px;padding:0 10px}
+  body.full .stc-c{width:58px;height:58px;border-width:3px}
+  body.full .stc-c b{font-size:16px}
+  body.full .stc-c small{font-size:7px}
+  body.full .words{font-size:28px}
+  body.full .prompt>.pw{font-size:22px}
+  body.full .prompt>.vi{font-size:17px}
+  body.full .inp input{font-size:19px}
+  body.full .ktip{font-size:12.5px;padding:7px 12px;text-align:left}
+  body.full .kbar{gap:6px}
+  body.full .kb{height:46px;padding:0 12px;font-size:14px}
+  body.full .kb.nav{width:46px}
+}
 </style>
 </head>
 <body>
@@ -1076,14 +1203,12 @@ const FXI={
   narrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>'
 };
 let PTIMER=0;
-const fullOn=()=>PREF.full!==false;
+const fullOn=()=>true;
 function applyFull(){
   if(!P||!$('#tc')) return;
   const on=fullOn();
   document.body.classList.toggle('full',on);
   $('#ex').classList.remove('open');
-  if(on) $('#tcTools').appendChild($('#prModes'));
-  else $('.pr-top .pr-title').after($('#prModes'));
   $('#bFull').innerHTML=on?FXI.narrow:FXI.wide;
   $('#bFull').title=on?'Thu gọn (hiện thanh menu và giải thích bên phải)':'Mở rộng màn luyện';
 }
@@ -1101,6 +1226,30 @@ function hud(){
 }
 const norm=s=>s.replace(/\s+[–—]\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/é/g,'e').replace(/ô/g,'o').replace(/ù/g,'u').trim();
 const key=w=>w.toLowerCase().replace(/[^a-z0-9']/g,'').replace(/'/g,"'");
+const PXI={
+  menu:SVG('<path d="M4 7h16M4 12h16M4 17h16"/>',2.2),
+  list:SVG('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',2.2),
+  pause:SVG('<path d="M9 5v14M15 5v14"/>',2.6),
+  play:SVG('<path d="M7 5l12 7-12 7z"/>',2.2),
+  prev:SVG('<path d="m15 6-6 6 6 6"/>',2.4),
+  next:SVG('<path d="m9 6 6 6-6 6"/>',2.4),
+  head:SVG('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>')
+};
+const KTIP={def:'Nghe phát âm và gõ lại phần chữ mờ, nghĩa tiếng Việt nằm ngay bên dưới.',listen:'Nghe thật kỹ rồi viết lại, nghĩa tiếng Việt đang được ẩn.',speak:'Nghe rồi nói lại bằng micro, hoặc chuyển sang gõ nếu cần.'};
+const elapsed=()=>{if(!P)return 0;return Date.now()-P.t0-(P.pz||0)-(P.pAt?Date.now()-P.pAt:0)};
+function setPause(on){
+  if(!P||!$('#pz')) return;
+  if(on&&!P.pAt){P.pAt=Date.now();sayStop();if('speechSynthesis' in window)speechSynthesis.cancel()}
+  if(!on&&P.pAt){P.pz=(P.pz||0)+Date.now()-P.pAt;P.pAt=0}
+  $('#pz').classList.toggle('show',on);$('#inp').disabled=on;
+  $('#bPause').innerHTML=on?PXI.play:PXI.pause;$('#bPause').title=on?'Học tiếp':'Tạm dừng';$('#bPause').classList.toggle('on',on);
+  if(!on) $('#inp').focus({preventScroll:true});
+}
+function renderList(){
+  const el=$('#lsdL');if(!el) return;
+  el.innerHTML=P.items.map((it,j)=>{const q=sentences(it.c)[it.i],r=P.res[j]||(P.ctx==='sub'&&PROG[it.c]&&PROG[it.c][it.i]?'ok':'');
+    return `<button data-j="${j}" class="${j===P.idx?'cur':''} ${r==='bad'?'bad':r?'ok':''}"><span class="n">${r&&r!=='bad'?ic.check:j+1}</span><span class="t">${esc(q.vi)}</span></button>`}).join('');
+}
 function startPractice(code){
   let items,title,crumb,ctx;
   if(code==='__wrong'){
@@ -1115,21 +1264,24 @@ function startPractice(code){
   }
   const prog=ctx==='sub'?PROG[code]||{}:{};
   const firstTodo=Math.max(0,items.findIndex(it=>!prog[it.i]));
-  P={code,ctx,items,idx:items.every(it=>prog[it.i])?0:firstTodo,res:{},tries:0,hints:0,checked:false,revealed:false,combo:0,t0:Date.now(),known:new Set(),si:0,steps:null};
+  P={code,ctx,items,idx:items.every(it=>prog[it.i])?0:firstTodo,res:{},tries:0,hints:0,checked:false,revealed:false,combo:0,t0:Date.now(),pz:0,pAt:0,known:new Set(),si:0,steps:null};
   const backT=ctx==='sub'?(LEVELS[SUB[code].lv]?.t||SUB[code].lv):'Câu hay sai';
+  const s0=ctx==='sub'?SUB[code]:null,chs0=s0?D.lv[s0.lv]:null;
+  const chN=s0?chs0.findIndex(ch=>ch[0]===s0.ch[0])+1:0,subN=s0?chs0[chN-1][2].flatMap(l=>l[2].map(x=>x[0])).indexOf(code)+1:0;
+  const crumbs=s0?`<a href="#/">Gõ câu</a> / <a href="#/lv/${s0.lv}">${esc(LEVELS[s0.lv].t)} (${s0.lv})</a> / Chương ${chN}, bài ${subN}`:crumb;
   return `<div class="view">
     <div class="pr-top"><a class="back" href="${ctx==='sub'?'#/lv/'+SUB[code].lv:'#/wrong'}" title="Quay lại">${ic.back}<span class="bk-t">${esc(backT)}</span></a>
-      <div class="pr-title"><small>${crumb}</small><h1>${ctx==='sub'?`<span style="color:var(--blue)">${code}</span> · `:''}${esc(title)}</h1></div>
-      <div class="pr-modes" id="prModes">${ctx==='sub'?modeSwitch(code,'type'):''}
-      <div class="chips" id="modes"><label class="csel" title="Chế độ học"><span class="ci">${LMI[LMS.findIndex(x=>x[0]===lm())]}</span><select id="selLm">${LMS.map(([v,t])=>`<option value="${v}" ${lm()===v?'selected':''}>${t}</option>`).join('')}</select></label><label class="csel" title="Độ khó"><span class="ci">${LVI[LVLS.findIndex(x=>x[0]===lvl())]}</span><select id="selLv">${LVLS.map(([v,t])=>`<option value="${v}" ${lvl()===v?'selected':''}>${t}</option>`).join('')}</select></label></div></div>
+      <button class="ibtn tb" id="bMenu" title="Menu">${PXI.menu}</button>
+      <button class="ibtn tb" id="bList" title="Danh sách câu">${PXI.list}</button>
+      <div class="pr-title"><small>${crumbs}</small><h1>${esc(title)}</h1></div>
       <div class="pr-meta">
-        <div class="hpos"><span>Câu <b id="hPos"></b></span><i class="hbar"><i id="hBar"></i></i></div>
-        <div class="hdone">Đã làm <b id="hDone">0</b> câu</div>
+        <div class="hpos"><span class="hrow"><span>Câu <b id="hPos"></b></span><span class="hdone">Đã làm <b id="hDone">0</b> câu</span></span><i class="hbar"><i id="hBar"></i></i></div>
         <div class="htime">${FXI.clock}<b id="hTime">00:00</b></div>
-        <button class="ibtn" id="bEx" title="Giải thích ngữ pháp">${ic.book}</button>
+        <button class="ibtn tb" id="bPause" title="Tạm dừng">${PXI.pause}</button>
+        ${ctx==='sub'?`<button class="ibtn tb" id="bSet" title="Đổi cách học">${ic.sliders}</button>`:''}
+        <button class="ibtn tb" id="bFs" title="Toàn màn hình">${FXI.fs}</button>
       </div>
-      <button class="ibtn" id="bFull" title="Mở rộng / thu gọn màn luyện"></button>
-      <button class="ibtn" id="bFs" title="Toàn màn hình">${FXI.fs}</button>
+      <span class="hid"><button class="ibtn" id="bEx">${ic.book}</button><button class="ibtn" id="bFull"></button></span>
     </div>
     <div class="pr-grid">
       <div>
@@ -1137,30 +1289,34 @@ function startPractice(code){
           <div class="tc-head"><span class="tc-tools" id="tcTools"></span><span class="tc-pos">Câu <span class="n" id="pos"></span></span><span id="mstat"></span>
             <span class="sp"><button class="ibtn" id="bListen" title="Nghe câu (Ctrl + Space)">${ic.speaker}</button><button class="ibtn" id="bHint" title="Gợi ý 1 từ (Tab)">${ic.bulb}</button><button class="ibtn" id="bSkip" title="Bỏ qua">${ic.skip}</button></span>
             <span class="stc"><span class="stc-c" id="cCombo"><b>0</b><small>COMBO</small></span><span class="stc-c acc" id="cAcc"><b>—</b><small>CHÍNH XÁC</small></span></span></div>
-          <div class="stages" id="stages"></div>
-          <div class="prompt" id="prompt"></div>
-          <div class="words" id="words"></div>
-          <div class="inp" id="inpbox"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ câu tiếng Anh vào đây…"><button class="send" id="bSend">Kiểm tra ${ic.arrow}</button></div>
-          <div class="result" id="result"></div>
-          <div class="keys"><span><kbd>Enter</kbd> kiểm tra / câu tiếp</span><span><kbd>Tab</kbd> gợi ý</span><span><kbd>Ctrl</kbd>+<kbd>Space</kbd> nghe lại</span><span>Không phân biệt hoa thường và dấu câu</span></div>
+          <div class="pr-modes" id="prModes"><div class="chips" id="modes"><label class="csel lm" title="Chế độ học"><span class="ci">${LMI[LMS.findIndex(x=>x[0]===lm())]}</span><select id="selLm">${LMS.map(([v,t])=>`<option value="${v}" ${lm()===v?'selected':''}>${t}</option>`).join('')}</select></label><label class="csel" title="Độ khó"><span class="ci">${LVI[LVLS.findIndex(x=>x[0]===lvl())]}</span><select id="selLv">${LVLS.map(([v,t])=>`<option value="${v}" ${lvl()===v?'selected':''}>${t}</option>`).join('')}</select></label></div></div>
+          <div class="stage-c">
+            <div class="stages" id="stages"></div>
+            <div class="words" id="words"></div>
+            <div class="prompt" id="prompt"></div>
+            <div class="inp" id="inpbox"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ câu tiếng Anh vào đây…"><button class="send" id="bSend">Kiểm tra ${ic.arrow}</button></div>
+            <div class="result" id="result"></div>
+          </div>
           <div class="kfoot">
-            <div class="ktip">${ic.ear}<span>Không phân biệt hoa thường và dấu câu. Gõ đúng hết câu là tự chấm.</span></div>
+            <div class="ktip">${PXI.head}<span id="ktipT"></span></div>
             <div class="kbar">
-              <button class="kb nav" id="kPrev" title="Câu trước">‹</button>
+              <button class="kb nav" id="kPrev" title="Câu trước">${PXI.prev}</button>
               <button class="kb" id="kSpk" title="Nghe phát âm (bấm rồi thả Ctrl)"><kbd>Ctrl</kbd>Phát âm</button>
               <button class="kb" id="kAns" title="Hiện đáp án kèm loại từ và phiên âm (bấm rồi thả Alt)"><kbd>Alt</kbd><span id="kAnsT">Hiện đáp án</span></button>
-              <button class="kb" id="kHint" title="Gợi ý 1 từ"><kbd>Tab</kbd>Gợi ý</button>
+              <button class="kb khint" id="kHint" title="Gợi ý 1 từ"><kbd>Tab</kbd>Gợi ý</button>
               <button class="kb" id="kRe" title="Xoá và gõ lại (Ctrl + Alt)"><kbd>Ctrl</kbd><kbd>Alt</kbd>Làm lại</button>
               <button class="kb main" id="kGo"><kbd>Enter</kbd><span id="kGoT">Kiểm tra</span></button>
-              <button class="kb nav" id="kNext" title="Câu sau">›</button>
+              <button class="kb nav" id="kNext" title="Câu sau">${PXI.next}</button>
               <button class="kb kex" id="kEx" title="Xem giải thích ngữ pháp của câu này">${ic.book}Giải thích</button>
             </div>
           </div>
+          <div class="pz" id="pz"><div class="pz-b"><b>Đang tạm dừng</b><small>Đồng hồ đã dừng. Bấm để học tiếp.</small><button class="btn pri" id="pzGo">${PXI.play}Học tiếp</button></div></div>
         </section>
         <div class="navdots" id="dots"></div>
       </div>
       <aside class="ex" id="ex"></aside>
-    </div></div>`;
+    </div>
+    <aside class="lsd" id="lsd"><div class="lsd-h"><b>Danh sách câu</b><button class="ibtn" id="lsdX" title="Đóng">${ic.x}</button></div><div class="lsd-l" id="lsdL"></div></aside></div>`;
 }
 function bindPractice(){
   if(!P) return;
@@ -1191,9 +1347,16 @@ function bindPractice(){
   $('#bEx').onclick=e=>{e.stopPropagation();$('#ex').classList.toggle('open');$('#bEx').classList.remove('dot')};
   $('#bFull').onclick=()=>{PREF.full=!fullOn();saveAll();applyFull();inp.focus({preventScroll:true})};
   $('#bFs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>toast('Trình duyệt không cho mở toàn màn hình'))};
+  $('#bMenu').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};
+  $('#bList').onclick=e=>{e.stopPropagation();renderList();$('#lsd').classList.toggle('open')};
+  $('#lsdX').onclick=()=>$('#lsd').classList.remove('open');
+  $('#lsdL').onclick=e=>{const b=e.target.closest('button');if(b){$('#lsd').classList.remove('open');setPause(false);go(+b.dataset.j)}};
+  $('#bPause').onclick=()=>setPause(!P.pAt);
+  $('#pzGo').onclick=()=>setPause(false);
+  if($('#bSet')) $('#bSet').onclick=()=>openChoose(P.code);
   applyFull();
   clearInterval(PTIMER);
-  PTIMER=setInterval(()=>{const t=$('#hTime');if(!P||!t){clearInterval(PTIMER);return}const s=Math.floor((Date.now()-P.t0)/1000);t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  PTIMER=setInterval(()=>{const t=$('#hTime');if(!P||!t){clearInterval(PTIMER);return}const s=Math.floor(elapsed()/1000);t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
   loadItem(true);
 }
 const cur=()=>{const it=P.items[P.idx];return{...it,q:sentences(it.c)[it.i]}};
@@ -1214,6 +1377,7 @@ function loadStep(autoplay){
   renderStages();renderPrompt();
   document.querySelector('.type-card').style.setProperty('--p',(P.idx/P.items.length*100)+'%');
   paint();renderEx(false);renderDots();hud();
+  if($('#lsd')&&$('#lsd').classList.contains('open')) renderList();
   if(m!=='speak'||P.typeInstead) inp.focus({preventScroll:true});
   // phát âm ngay khi hiện nghĩa tiếng Việt / câu hỏi
   if(autoplay!==false) setTimeout(()=>{if(P&&step()===st)speak()},250);
@@ -1238,6 +1402,7 @@ function renderPrompt(){
   const ctx=st.k==='word'&&!hideVi?`<span class="pctx">Trong câu: ${esc(q.vi)}</span>`:'';
   const spk=`<button class="listen-big ${hideVi?'':'sm'}" id="lb">${ic.speaker.replace('viewBox','width="18" height="18" viewBox')}${hideVi?'Nghe lại':'Phát âm'}<span class="wave"><i></i><i></i><i></i><i></i></span></button>`;
   const say=m==='speak'?`<div class="saybox"><button class="mic-big" id="sayBtn" title="Bấm rồi nói">${ICM.mic}</button><span class="say-t" id="sayT">Bấm micro rồi nói lại ${what} vừa nghe</span>${P.typeInstead?'':'<button class="lnk" id="typeIns">Gõ thay vì nói</button>'}</div>`:'';
+  if($('#ktipT')) $('#ktipT').textContent=KTIP[m]||KTIP.def;
   $('#prompt').innerHTML=`<span class="lbl">${lbl}</span>${main}${build}${ctx}<div class="prow">${spk}</div>${say}`;
   $('#lb').onclick=()=>speak();
   if($('#sayBtn')) $('#sayBtn').onclick=sayStart;
@@ -1280,20 +1445,24 @@ function paint(){
   const parts=typed.split(/\s+/);            // last element = word in progress ('' after a space)
   const doneN=P.checked?parts.filter(Boolean).length:parts.length-1;
   const curP=parts[parts.length-1]||'';
-  const hide=!P.revealed&&!P.show,st=step(),ann=(P.show||P.checked)&&st&&st.ws&&st.ws.length===P.tw.length;
+  const ghost=lm()==='def'&&!P.revealed&&!P.show;
+  const hide=!ghost&&!P.revealed&&!P.show,st=step(),ann=(P.show||P.checked)&&st&&st.ws&&st.ws.length===P.tw.length;
   $('#words').classList.toggle('annot',!!ann);
   $('#words').innerHTML=P.tw.map((w,i)=>{
     let cls='w',txt=w;
     if(i<doneN){
       const ok=key(parts[i])===key(w);cls+=ok?' ok':' bad';
-      if(!ok&&hide) txt=parts[i];
+      if(!ok&&(hide||ghost)) txt=parts[i];
     }else if(i===doneN&&!P.checked){
       cls+=' cur';
       if(curP&&!key(w).startsWith(key(curP))) cls+=' badp';
       if(hide&&!P.hinted.has(i)) txt=curP||w.replace(/[A-Za-z0-9]/g,'x');
       if(hide&&!curP&&!P.hinted.has(i)) cls+=' blank';
+      if(ghost&&!cls.includes('badp')&&!P.hinted.has(i)){cls+=' ghost';const k=curP.length;if(!ann) return `<span class="${cls}"><b class="tp">${esc(w.slice(0,k))}</b>${esc(w.slice(k))}</span>`}
+      if(ghost&&cls.includes('badp')) txt=curP;
     }else if(P.hinted.has(i)){cls+=' hint'}
     else if(hide){cls+=' blank';txt=w.replace(/[A-Za-z0-9]/g,'x')}
+    else if(ghost){cls+=' ghost'}
     if(ann){const t=st.ws[i];return `<span class="${cls} ann"><i class="ipa">${esc(t.ipa||'')}</i><span class="wt">${esc(txt)}</span><i class="ps">${esc(posName(t.p))}</i></span>`}
     return `<span class="${cls}">${esc(txt)}</span>`;
   }).join(' ');
@@ -1380,7 +1549,7 @@ function openExFull(){
   const {q}=cur();
   let xf=$('#exFull');
   if(!xf){xf=document.createElement('div');xf.id='exFull';xf.className='exfull';xf.setAttribute('role','dialog');xf.setAttribute('aria-modal','true');document.body.appendChild(xf)}
-  const showEn=P.revealed||P.show;
+  const showEn=P.revealed||P.show||lm()==='def';
   xf.innerHTML=`<div class="xf-in">
     <div class="xf-top">${ic.book.replace('viewBox','width="24" height="24" viewBox')}<div class="xf-t"><small>Câu ${P.idx+1} / ${P.items.length}</small><h2>Giải thích ngữ pháp</h2></div>
       <button class="btn" id="xfClose" title="Đóng (Esc)">${ic.x.replace('viewBox','width="16" height="16" viewBox')} Đóng</button></div>
@@ -1443,7 +1612,7 @@ document.addEventListener('keydown',e=>{
   MODK.other=true;
 });
 document.addEventListener('keyup',e=>{
-  if(!P||!$('#tc')||(e.key!=='Control'&&e.key!=='Alt')) return;
+  if(!P||!$('#tc')||P.pAt||(e.key!=='Control'&&e.key!=='Alt')) return;
   if(e.key==='Alt') e.preventDefault();
   if(!MODK.other&&$('#modal').classList.contains('show')===false&&!document.body.classList.contains('xf-open')){
     if(MODK.c&&MODK.a){retry();MODK.other=true}
@@ -1888,6 +2057,7 @@ async function route(){
 }
 document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open');
   const x=$('#ex');if(x&&x.classList.contains('open')&&e.target.isConnected&&!x.contains(e.target)&&!e.target.closest('#bEx'))x.classList.remove('open')});
+document.addEventListener('click',e=>{const l=$('#lsd');if(l&&l.classList.contains('open')&&e.target.isConnected&&!l.contains(e.target)&&!e.target.closest('#bList'))l.classList.remove('open')});
 window.addEventListener('hashchange',route);
 load().then(()=>{route();setTimeout(()=>loadLevel(currentLevel()).catch(()=>{}),800)}).catch(err=>{$('#main').innerHTML=`<div class="loading">Không tải được dữ liệu: ${esc(err.message)}<br>Hãy mở bằng Chrome, Edge, Safari hoặc Firefox bản mới.</div>`});
 </script>
