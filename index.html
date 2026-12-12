@@ -539,6 +539,9 @@ body.xf-open{overflow:hidden}
 .g-win b{display:block;font-size:18px}
 .g-win small{color:var(--ink-2)}
 @media (max-width:560px){.game{height:200px}.g-tip{display:none}.g-finish{width:60px;height:92px}}
+.sec-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.sheet.tan .eyebrow{color:#a5793a}
 /* ================= Giao diện mềm, chữ to kiểu ứng dụng điện thoại ================= */
 h1,h2,.hero h1,.sec-h h2,.pr-title h1,.xf-t h2,.mbox h2{font-weight:700}
 .lvcard h3,.chap-h h3,.tcard b{font-weight:700}
@@ -825,8 +828,7 @@ function renderNav(route){
   const curLv=r==='lv'?route[1]:((r==='go'||r==='sh')&&SUB[route[1]]?SUB[route[1]].lv:null);
   const shCode=(LAST&&SUB[LAST.code]?LAST.code:ORDER[currentLevel()][0]);
   $('#nav').innerHTML=`
-    <a href="#/" class="${r===''?'on':''}">${NAVI.home}Trang chủ</a>
-    <a href="#/lv/${curLv||currentLevel()}" class="${r==='lv'||r==='go'?'on':''}">${NAVI.type}Học qua gõ câu</a>
+    <a href="#/" class="${r===''||r==='lv'||r==='go'?'on':''}">${NAVI.type}Học qua gõ câu</a>
     <div class="lvls">${LV.map(L=>`<a href="#/lv/${L}" class="${curLv===L?'on':''}">${L}</a>`).join('')}</div>
     <a href="#/sh/${shCode}" class="${r==='sh'?'on':''}">${NAVI.shadow}Shadowing</a>
     <a href="#/topics" class="${r==='topics'||r==='tp'?'on':''}">${NAVI.topic}Chuyên đề ngữ pháp</a>
@@ -835,7 +837,7 @@ function renderNav(route){
     <a href="#/stats" class="${r==='stats'?'on':''}">${NAVI.stat}Tiến độ học</a>`;
   $('#meLvl').textContent='Đang học: '+currentLevel();
   // thanh điều hướng dưới cùng trên điện thoại
-  const tb=[['#/',r===''||r==='stats',NAVI.home,'Trang chủ'],[`#/lv/${curLv||currentLevel()}`,r==='lv'||r==='go',NAVI.type,'Gõ câu'],[`#/sh/${shCode}`,r==='sh',NAVI.shadow,'Shadowing'],['#/topics',r==='topics'||r==='tp',NAVI.topic,'Ngữ pháp']];
+  const tb=[['#/',r===''||r==='lv'||r==='go',NAVI.type,'Gõ câu'],[`#/sh/${shCode}`,r==='sh',NAVI.shadow,'Shadowing'],['#/topics',r==='topics'||r==='tp',NAVI.topic,'Chuyên đề'],['#/wrong',r==='wrong',NAVI.wrong,'Câu sai']];
   $('#tabbar').innerHTML=tb.map(([h,on,i,t])=>`<a href="${h}" class="${on?'on':''}">${i}<span>${t}</span></a>`).join('')+
     `<button id="mMenu" type="button">${ic.menu}<span>Menu</span></button>`;
   const mt=$('#mtLvl');if(mt) mt.textContent='Cấp '+currentLevel();
@@ -871,10 +873,10 @@ function viewHome(){
   return `<div class="view">
     ${hero('Học qua gõ câu.',`<span class="chip">${ic.ear}Nghe trước, gõ sau</span><span class="chip">${ic.check}Chấm từng từ khi gõ</span><span class="chip">${ic.sliders}Ba chế độ gõ</span><span class="chip" style="color:var(--rose)">${ICM.mic.replace('viewBox','style="color:var(--rose)" viewBox')}Shadowing có chấm điểm</span>`,`<a class="cta" href="${ctaHref}">${ctaTxt} ${ic.arrow}</a>`)}
     <section class="sheet"><span class="tape" style="left:40px"></span><span class="tape" style="right:40px"></span>
-      <div class="sec-h">${roadIcon()}<h2>Lộ trình đề xuất.</h2><span class="meta">6 cấp độ · ${fmt(11142)} câu</span></div>
+      <div class="sec-h">${roadIcon()}<div class="sec-t"><small class="eyebrow">Học qua gõ câu</small><h2>Học theo lộ trình.</h2></div><span class="meta">6 cấp độ A1 → C2 · ${fmt(11142)} câu</span></div>
       <div class="road">${road}</div>
     </section>
-    ${topicsSection(store.get('tpTab',0))}
+    ${topicsSection(store.get('tpTab',0),true)}
   </div>`;
 }
 function roadIcon(){return `<svg width="46" height="40" viewBox="0 0 46 40"><path d="M3 8l12-5 16 5 12-5v29l-12 5-16-5-12 5z" fill="#fff" stroke="#3b3a4a" stroke-width="2" stroke-linejoin="round"/><path d="M15 3v29M31 8v29" stroke="#3b3a4a" stroke-width="2"/><path d="M7 26c6-2 6-10 14-10s8-6 16-8" fill="none" stroke="#7a5fc6" stroke-width="2" stroke-dasharray="2 3"/><circle cx="37" cy="8" r="3" fill="#e05d5d"/></svg>`}
@@ -888,11 +890,11 @@ function topicMeta(ci,mi){
   return {codes,n,d,lvs:LV.filter(l=>lvs.has(l))};
 }
 function iconIndex(ci,mi){let k=0;for(let i=0;i<ci;i++)k+=D.tp[i][1].length;return k+mi}
-function topicsSection(active){
+function topicsSection(active,hub){
   const tabs=D.tp.map((t,i)=>`<button class="tab ${i===active?'on':''}" data-tab="${i}">${chapName(t[0])}</button>`).join('');
   const total=D.tp.reduce((a,t)=>a+t[1].length,0);
   return `<section class="sheet tan" id="topics">
-    <div class="sec-h">${clockIcon()}<h2>Chuyên đề ngữ pháp.</h2><span class="meta">${total} chuyên đề · theo sách Mai Lan Hương</span></div>
+    <div class="sec-h">${clockIcon()}${hub?`<div class="sec-t"><small class="eyebrow">Học qua gõ câu</small><h2>Học theo chuyên đề.</h2></div>`:'<h2>Chuyên đề ngữ pháp.</h2>'}<span class="meta">${total} chuyên đề · theo sách Mai Lan Hương</span></div>
     <div class="tabs">${tabs}</div><div class="tgrid" id="tgrid">${topicCards(active)}</div></section>`;
 }
 function topicCards(ci){
