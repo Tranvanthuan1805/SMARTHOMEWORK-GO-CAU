@@ -857,6 +857,34 @@ body.full .kb.khint{display:none}
   body.full .kb{height:46px;padding:0 12px;font-size:14px}
   body.full .kb.nav{width:46px}
 }
+/* ---------- Giữa khung luyện tối giản: chỉ nghĩa tiếng Việt và một dòng gõ ---------- */
+body.full .stages,body.full .prompt .pctx,body.full .prompt .prow,body.full .prompt .lbl,body.full .ktip,body.full .prompt .pnow,body.full .prompt .pmore{display:none!important}
+body.full .stage-c{cursor:text;position:relative}
+body.full .prompt{order:1;margin:0;gap:4px}
+body.full .prompt>.pw{font-size:46px;font-weight:400;color:var(--ink);line-height:1.25}
+body.full .prompt>.vi{font-size:32px;font-weight:400;color:var(--ink);line-height:1.4;max-width:900px}
+body.full .prompt .pnote{font-size:12.5px;font-weight:500;color:var(--ink-3);background:none;padding:0;margin-top:2px}
+body.full .prompt .pbuild{font-size:15px;color:var(--ink-3);justify-content:center}
+body.full .prompt .pdone{color:var(--ink-3)}
+body.full .prompt .plisten{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blue-soft);color:var(--blue-2)}
+body.full .prompt .plisten svg{width:30px;height:30px}
+body.full .words{order:2;display:inline-flex;margin:42px auto 0;padding:0 14px 8px;min-width:150px;max-width:min(980px,100%);font-size:34px;gap:6px 12px;justify-content:center;border-bottom:2px solid #e3d6be;transition:border-color .2s}
+body.full .stage-c:focus-within .words{border-bottom-color:var(--blue-2)}
+body.full .words .w{background:none;padding:0 1px}
+body.full .words .w.blank{background:none;color:transparent}
+body.full .words .w.cur{background:none}
+body.full .words .w.cur::after{left:0;right:auto;width:2px;top:6px;bottom:6px;height:auto;background:var(--blue)}
+body.full .words .w.cur:not(.blank)::after{left:auto;right:-3px}
+body.full .words .w.ok{color:var(--ink)}
+body.full .words .w.cur.badp{background:none}
+body.full .words.annot{border-bottom-color:transparent}
+body.full .words.annot .w{padding:2px 4px}
+body.full .inp{order:3;position:absolute;left:50%;top:50%;width:2px;height:2px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none}
+body.full .inp input{font-size:16px}
+body.full .result{order:4}
+body.full .saybox{order:3}
+@media (max-width:900px){body.full .prompt>.pw{font-size:34px}body.full .prompt>.vi{font-size:24px}body.full .words{font-size:28px;margin-top:30px}}
+@media (max-width:560px){body.full .prompt>.pw{font-size:28px}body.full .prompt>.vi{font-size:20px}body.full .words{font-size:24px;min-width:110px}}
 </style>
 </head>
 <body>
@@ -1233,7 +1261,7 @@ const PXI={
   next:SVG('<path d="m9 6 6 6-6 6"/>',2.4),
   head:SVG('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>')
 };
-const KTIP={def:'Nghe phát âm và gõ lại phần chữ mờ, nghĩa tiếng Việt nằm ngay bên dưới.',listen:'Nghe thật kỹ rồi viết lại, nghĩa tiếng Việt đang được ẩn.',speak:'Nghe rồi nói lại bằng micro, hoặc chuyển sang gõ nếu cần.'};
+const KTIP={def:'Nghe phát âm rồi gõ lại từ tiếng Anh theo nghĩa tiếng Việt.',listen:'Nghe thật kỹ rồi viết lại, nghĩa tiếng Việt đang được ẩn.',speak:'Nghe rồi nói lại bằng micro, hoặc chuyển sang gõ nếu cần.'};
 const elapsed=()=>{if(!P)return 0;return Date.now()-P.t0-(P.pz||0)-(P.pAt?Date.now()-P.pAt:0)};
 function setPause(on){
   if(!P||!$('#pz')) return;
@@ -1345,6 +1373,7 @@ function bindPractice(){
   $('#bEx').onclick=e=>{e.stopPropagation();$('#ex').classList.toggle('open');$('#bEx').classList.remove('dot')};
   $('#bFull').onclick=()=>{PREF.full=!fullOn();saveAll();applyFull();inp.focus({preventScroll:true})};
   $('#bFs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>toast('Trình duyệt không cho mở toàn màn hình'))};
+  $('.stage-c').onclick=e=>{if(!e.target.closest('button,a,select'))inp.focus({preventScroll:true})};
   $('#bMenu').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};
   $('#bList').onclick=e=>{e.stopPropagation();renderList();$('#lsd').classList.toggle('open')};
   $('#lsdX').onclick=()=>$('#lsd').classList.remove('open');
@@ -1394,8 +1423,8 @@ function renderPrompt(){
   const lbl=m==='def'?`Nghe phát âm rồi gõ lại ${what}`:m==='listen'?`Nghe rồi viết lại ${what}`:`Nghe rồi nói lại ${what}`;
   const note=st.k==='word'&&st.ws[0].note&&NOTEN[st.ws[0].note]?`<span class="pnote">${NOTEN[st.ws[0].note]}</span>`:'';
   let main='';
-  if(st.k==='word') main=hideVi?note:`<span class="pw">${esc(st.vi)}</span>${note}`;
-  else if(!hideVi) main=`<span class="vi">${esc(st.vi)}</span>`;
+  if(st.k==='word') main=hideVi?`<span class="plisten">${PXI.head}</span>${note}`:`<span class="pw">${esc(st.vi)}</span>${note}`;
+  else main=hideVi?`<span class="plisten">${PXI.head}</span>`:`<span class="vi">${esc(st.vi)}</span>`;
   const build=st.k==='chunk'?`<div class="pbuild">${st.pre?`<span class="pdone">${esc(st.pre)}</span>`:''}<span class="pnow">mảnh ${st.n+1}</span>${st.more?'<span class="pmore">…</span>':''}</div>`:'';
   const ctx=st.k==='word'&&!hideVi?`<span class="pctx">Trong câu: ${esc(q.vi)}</span>`:'';
   const spk=`<button class="listen-big ${hideVi?'':'sm'}" id="lb">${ic.speaker.replace('viewBox','width="18" height="18" viewBox')}${hideVi?'Nghe lại':'Phát âm'}<span class="wave"><i></i><i></i><i></i><i></i></span></button>`;
@@ -1443,7 +1472,7 @@ function paint(){
   const parts=typed.split(/\s+/);            // last element = word in progress ('' after a space)
   const doneN=P.checked?parts.filter(Boolean).length:parts.length-1;
   const curP=parts[parts.length-1]||'';
-  const ghost=lm()==='def'&&!P.revealed&&!P.show;
+  const ghost=false;
   const hide=!ghost&&!P.revealed&&!P.show,st=step(),ann=(P.show||P.checked)&&st&&st.ws&&st.ws.length===P.tw.length;
   $('#words').classList.toggle('annot',!!ann);
   $('#words').innerHTML=P.tw.map((w,i)=>{
@@ -1547,7 +1576,7 @@ function openExFull(){
   const {q}=cur();
   let xf=$('#exFull');
   if(!xf){xf=document.createElement('div');xf.id='exFull';xf.className='exfull';xf.setAttribute('role','dialog');xf.setAttribute('aria-modal','true');document.body.appendChild(xf)}
-  const showEn=P.revealed||P.show||lm()==='def';
+  const showEn=P.revealed||P.show;
   xf.innerHTML=`<div class="xf-in">
     <div class="xf-top">${ic.book.replace('viewBox','width="24" height="24" viewBox')}<div class="xf-t"><small>Câu ${P.idx+1} / ${P.items.length}</small><h2>Giải thích ngữ pháp</h2></div>
       <button class="btn" id="xfClose" title="Đóng (Esc)">${ic.x.replace('viewBox','width="16" height="16" viewBox')} Đóng</button></div>
