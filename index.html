@@ -1020,11 +1020,9 @@ const chapName=s=>s.replace(/^Chương\s+\d+:\s*/,'').replace(/\s*\(.*\)\s*$/,''
 /* ================= Sidebar ================= */
 function renderNav(route){
   const r=route[0]||'';
-  const curLv=r==='lv'?route[1]:((r==='go'||r==='sh')&&SUB[route[1]]?SUB[route[1]].lv:null);
   const shCode=(LAST&&SUB[LAST.code]?LAST.code:ORDER[currentLevel()][0]);
   $('#nav').innerHTML=`
     <a href="#/" class="${r===''||r==='lv'||r==='go'?'on':''}">${NAVI.type}Học qua gõ câu</a>
-    <div class="lvls">${LV.map(L=>`<a href="#/lv/${L}" class="${curLv===L?'on':''}">${L}</a>`).join('')}</div>
     <a href="#/sh/${shCode}" class="${r==='sh'?'on':''}">${NAVI.shadow}Shadowing</a>
     <a href="#/topics" class="${r==='topics'||r==='tp'?'on':''}">${NAVI.topic}Chuyên đề ngữ pháp</a>
     <a href="#/wrong" class="${r==='wrong'?'on':''}">${NAVI.wrong}Câu hay sai <span style="margin-left:auto;font-size:12px;color:var(--bad)">${Object.keys(WRONG).length||''}</span></a>
