@@ -885,6 +885,25 @@ body.full .result{order:4}
 body.full .saybox{order:3}
 @media (max-width:900px){body.full .prompt>.pw{font-size:34px}body.full .prompt>.vi{font-size:24px}body.full .words{font-size:28px;margin-top:30px}}
 @media (max-width:560px){body.full .prompt>.pw{font-size:28px}body.full .prompt>.vi{font-size:20px}body.full .words{font-size:24px;min-width:110px}}
+
+/* ---------- Khung gợi ý phía trên (phiên âm, đáp án, loại từ) ---------- */
+.type-card{position:relative}
+.hp{display:none}
+.hp.on{display:block;position:absolute;z-index:3;top:10px;left:300px;right:270px;padding:26px 56px 18px;text-align:center;background:#fbf8f1;border:1px solid #e9e0cf;border-radius:20px;box-shadow:0 8px 24px rgba(80,60,20,.08);animation:hpIn .22s var(--ease,ease)}
+@keyframes hpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.hp-x{position:absolute;top:12px;right:16px;width:32px;height:32px;border-radius:50%;font-size:24px;line-height:30px;color:var(--ink-3);background:transparent}
+.hp-x:hover{background:#efe8da;color:var(--ink)}
+.hp-ipa{font-size:17px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:6px}
+.hp-b{display:inline-block;max-width:100%;padding-bottom:8px;border-bottom:4px solid #2f5f43;line-height:1.45;font-size:22px;color:var(--ink-2)}
+.hp-a{display:inline-block;background:#4f8a5f;color:#fff;border-radius:12px;padding:2px 18px 6px;font-weight:500}
+.hp-w .hp-a{font-size:44px;line-height:1.15}
+.hp-s .hp-a{font-size:26px;line-height:1.3;padding:2px 12px 4px}
+.hp-c{color:var(--ink-2)}
+.hp-chip{display:inline-block;margin-top:8px;padding:1px 10px;border-radius:999px;border:1px solid #9cbf9f;background:#e3efe1;color:#2f5f43;font-size:13px;font-weight:500}
+body.full .words .w.pre{color:var(--ink-3)}
+body.full .words .w.rest{color:transparent;background:repeating-linear-gradient(90deg,#dcd1bd 0 6px,transparent 6px 10px) bottom/100% 2px no-repeat}
+@media (max-width:900px){.hp.on{left:12px;right:12px;top:58px;padding:22px 40px 14px}.hp-w .hp-a{font-size:34px}.hp-s .hp-a{font-size:20px}.hp-b{font-size:18px}}
+@media (max-width:560px){.hp.on{padding:20px 30px 12px}.hp-w .hp-a{font-size:28px}.hp-s .hp-a{font-size:17px}.hp-b{font-size:15px}.hp-ipa{font-size:14px}}
 </style>
 </head>
 <body>
@@ -936,7 +955,7 @@ function loadLevel(L){
       if(!r.ok) throw new Error('HTTP '+r.status);
       const d=await gunzipJSON(new Uint8Array(await r.arrayBuffer()));
       // dữ liệu tách câu (không bắt buộc: thiếu thì chỉ luyện câu hoàn chỉnh)
-      try{const r2=await fetch(`data/${L}.lx.json.gz?v=202612121500`,{signal:ctl.signal});if(r2.ok) LVX[L]=await gunzipJSON(new Uint8Array(await r2.arrayBuffer()))}catch(e){}
+      try{const r2=await fetch(`data/${L}.lx.json.gz?v=202612121630`,{signal:ctl.signal});if(r2.ok) LVX[L]=await gunzipJSON(new Uint8Array(await r2.arrayBuffer()))}catch(e){}
       return LVD[L]=d;
     }finally{clearTimeout(t);LVP[L]=null}
   })();
@@ -1215,7 +1234,7 @@ function buildSteps(){
   }
   if(A&&lvl()==='basic'&&A.chunks.length>=2)
     A.chunks.forEach(([a,b],n)=>steps.push({k:'chunk',n,of:A.chunks.length,en:A.toks.slice(a,b).map(t=>t.w).join(' '),
-      pre:A.toks.slice(0,a).map(t=>t.w).join(' '),more:b<A.toks.length,vi:q.vi,ws:A.toks.slice(a,b)}));
+      pre:A.toks.slice(0,a).map(t=>t.w).join(' '),post:A.toks.slice(b).map(t=>t.w).join(' '),more:b<A.toks.length,vi:q.vi,ws:A.toks.slice(a,b)}));
   steps.push({k:'full',en:norm(q.en),vi:q.vi,ws:A?A.toks:null});
   return steps;
 }
@@ -1316,6 +1335,7 @@ function startPractice(code){
             <span class="sp"><button class="ibtn" id="bListen" title="Nghe câu (Ctrl + Space)">${ic.speaker}</button><button class="ibtn" id="bHint" title="Gợi ý 1 từ (Tab)">${ic.bulb}</button><button class="ibtn" id="bSkip" title="Bỏ qua">${ic.skip}</button></span>
             <span class="stc"><span class="stc-c" id="cCombo"><b>0</b><small>COMBO</small></span><span class="stc-c acc" id="cAcc"><b>—</b><small>CHÍNH XÁC</small></span></span></div>
           <div class="pr-modes" id="prModes"><div class="chips" id="modes"><label class="csel lm" title="Chế độ học"><span class="ci">${LMI[LMS.findIndex(x=>x[0]===lm())]}</span><select id="selLm">${LMS.map(([v,t])=>`<option value="${v}" ${lm()===v?'selected':''}>${t}</option>`).join('')}</select></label><label class="csel" title="Độ khó"><span class="ci">${LVI[LVLS.findIndex(x=>x[0]===lvl())]}</span><select id="selLv">${LVLS.map(([v,t])=>`<option value="${v}" ${lvl()===v?'selected':''}>${t}</option>`).join('')}</select></label></div></div>
+          <div class="hp" id="hp" aria-live="polite"></div>
           <div class="stage-c">
             <div class="stages" id="stages"></div>
             <div class="words" id="words"></div>
@@ -1401,7 +1421,7 @@ function loadStep(autoplay){
   $('#result').className='result';$('#inpbox').style.display=m==='speak'&&!P.typeInstead?'none':'';
   $('#pos').textContent=`${P.idx+1}/${P.items.length}`;
   $('#mstat').textContent=P.ctx==='wrong'?`${SUB[c].lv} · ${c}.${i+1}`:'';
-  renderStages();renderPrompt();
+  renderStages();renderPrompt();renderHP();
   document.querySelector('.type-card').style.setProperty('--p',(P.idx/P.items.length*100)+'%');
   paint();renderEx(false);renderDots();hud();
   if($('#lsd')&&$('#lsd').classList.contains('open')) renderList();
@@ -1444,7 +1464,30 @@ function advance(){
 function reveal(){
   if(!P||P.checked) return;
   P.show=!P.show;if(P.show) P.hinted.add(-1);
-  paint();hud();
+  renderHP();paint();hud();
+}
+/* khung gợi ý phía trên: phiên âm, đáp án tô xanh, gạch chân, loại từ; học sinh gõ ở dòng bên dưới */
+function renderHP(){
+  const el=$('#hp');if(!el||!P) return;
+  const st=step(),on=!!(P.show&&st&&!P.checked);
+  el.classList.toggle('on',on);
+  if(!on){el.innerHTML='';return}
+  const bare=x=>(x||'').replace(/^\/|\/$/g,'');
+  const ipaOf=ws=>(ws||[]).map(t=>bare(t.ipa)).filter(Boolean).join(' ');
+  let ip='',body='',chip='';
+  if(st.k==='word'){
+    const t=st.ws[0];ip=bare(t.ipa);body=`<span class="hp-a">${esc(st.en)}</span>`;
+    chip=[posName(t.p),t.note&&NOTEN[t.note]?NOTEN[t.note]:''].filter(Boolean).join(' · ');
+  }else if(st.k==='chunk'){
+    ip=ipaOf(st.ws);
+    body=`${st.pre?`<span class="hp-c">${esc(st.pre)}</span> `:''}<span class="hp-a">${esc(st.en)}</span>${st.post?` <span class="hp-c">${esc(st.post)}</span>`:''}`;
+    chip=`Mảnh ${st.n+1}/${st.of} trong câu`;
+  }else{
+    ip=st.ws&&st.ws.every(t=>t.ipa)?ipaOf(st.ws):'';body=`<span class="hp-a">${esc(st.en)}</span>`;chip='Cả câu';
+  }
+  el.className='hp on '+(st.k==='word'?'hp-w':'hp-s');
+  el.innerHTML=`<button class="hp-x" id="hpX" title="Đóng gợi ý" aria-label="Đóng gợi ý">×</button>${ip?`<div class="hp-ipa">${esc(ip)}</div>`:''}<div class="hp-b">${body}</div>${chip?`<span class="hp-chip">${esc(chip)}</span>`:''}`;
+  $('#hpX').onclick=e=>{e.stopPropagation();P.show=false;renderHP();hud();$('#inp').focus({preventScroll:true})};
 }
 /* luyện nghe & nói: nhận giọng nói rồi chấm như khi gõ */
 let SAY=null;
@@ -1473,7 +1516,7 @@ function paint(){
   const doneN=P.checked?parts.filter(Boolean).length:parts.length-1;
   const curP=parts[parts.length-1]||'';
   const ghost=false;
-  const hide=!ghost&&!P.revealed&&!P.show,st=step(),ann=(P.show||P.checked)&&st&&st.ws&&st.ws.length===P.tw.length;
+  const hide=!ghost&&!P.revealed,st=step(),ann=P.checked&&st&&st.ws&&st.ws.length===P.tw.length;
   $('#words').classList.toggle('annot',!!ann);
   $('#words').innerHTML=P.tw.map((w,i)=>{
     let cls='w',txt=w;
@@ -1493,6 +1536,11 @@ function paint(){
     if(ann){const t=st.ws[i];return `<span class="${cls} ann"><i class="ipa">${esc(t.ipa||'')}</i><span class="wt">${esc(txt)}</span><i class="ps">${esc(posName(t.p))}</i></span>`}
     return `<span class="${cls}">${esc(txt)}</span>`;
   }).join(' ');
+  if(st&&st.k==='chunk'){
+    const pre=st.pre?st.pre.split(/\s+/).map(w=>`<span class="w pre">${esc(w)}</span>`).join(' ')+' ':'';
+    const post=st.post?' '+st.post.split(/\s+/).map(w=>`<span class="w rest">${esc(w.replace(/[A-Za-z0-9]/g,'x'))}</span>`).join(' '):'';
+    $('#words').innerHTML=pre+$('#words').innerHTML+post;
+  }
   // auto-submit as soon as the whole sentence is right
   const ws=parts.filter(Boolean);
   if(!P.checked&&ws.length===P.tw.length&&ws.every((p,i)=>key(p)===key(P.tw[i]))) submit();
@@ -1505,7 +1553,7 @@ function submit(){
   const wrong=P.tw.map((w,i)=>key(parts[i]||'')!==key(w));
   const extra=parts.length>P.tw.length;
   const ok=!wrong.some(Boolean)&&!extra;
-  P.checked=true;P.lastOk=ok;P.revealed=true;
+  P.checked=true;P.lastOk=ok;P.revealed=true;P.show=false;renderHP();
   const st=step();
   if(st&&st.k!=='full'){
     if(ok&&st.k==='word') P.known.add(st.id);
@@ -1548,15 +1596,11 @@ function submit(){
   renderEx(true);renderDots();hud();
   $('#inp').blur();setTimeout(()=>$('#inp').focus({preventScroll:true}),0);
 }
-function retry(){clearTimeout(P.adv);sayStop();P.checked=false;P.revealed=false;P.show=false;$('#inp').value='';$('#result').className='result';paint();hud();if(lm()!=='speak'||P.typeInstead)$('#inp').focus()}
+function retry(){clearTimeout(P.adv);sayStop();P.checked=false;P.revealed=false;P.show=false;renderHP();$('#inp').value='';$('#result').className='result';paint();hud();if(lm()!=='speak'||P.typeInstead)$('#inp').focus()}
 function hint(){
-  if(P.checked) return;
-  const typed=$('#inp').value.trim(),parts=typed?typed.split(/\s+/):[];
-  let i=0;while(i<parts.length&&key(parts[i])===key(P.tw[i]))i++;
-  if(i>=P.tw.length) return;
-  P.hinted.add(i);
-  $('#inp').value=P.tw.slice(0,i+1).join(' ')+(i+1<P.tw.length?' ':'');
-  paint();$('#inp').focus();
+  if(!P||P.checked) return;
+  P.show=true;P.hinted.add(-1);
+  renderHP();paint();hud();$('#inp').focus({preventScroll:true});
 }
 function go(n){
   if(n>=P.items.length){finish();return}
