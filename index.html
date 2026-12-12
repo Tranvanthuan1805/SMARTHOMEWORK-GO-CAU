@@ -280,6 +280,27 @@ body.full .kfoot{display:flex;flex-direction:column;align-items:center;gap:12px;
 body.full .ex{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);max-height:none;height:100%;border-radius:22px 0 0 22px;z-index:45;transform:translateX(105%);transition:transform .35s var(--ease);box-shadow:-20px 0 40px -20px rgba(40,35,25,.35)}
 body.full .ex.open{transform:none}
 body.full .ex-h .ex-x{display:grid}
+.kb.kex{background:#f08a3c;border-color:#f08a3c;color:#fff;font-weight:600;box-shadow:0 3px 0 #c2662a}
+.kb.kex:hover{background:#e47a2b;color:#fff;border-color:#e47a2b}
+.kb.kex svg{width:16px;height:16px}
+.exfull{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;overflow:auto;padding:28px 20px}
+.exfull.show{display:block;animation:fade .25s}
+body.xf-open{overflow:hidden}
+.xf-in{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-height:100%}
+.xf-top{display:flex;align-items:center;gap:12px;color:#c2662a}
+.xf-t{flex:1;color:var(--ink)}
+.xf-t small{font-size:13px;color:var(--ink-3);font-weight:500}
+.xf-t h2{font-size:26px;font-weight:600}
+.xf-sent{background:var(--card);border:1.5px solid var(--line);border-left:6px solid #f08a3c;border-radius:18px;padding:18px 22px;box-shadow:var(--sh)}
+.xf-sent .en{font-size:26px;font-weight:600;line-height:1.35}
+.xf-sent .en.muted{font-size:16px;font-weight:500;color:var(--ink-3)}
+.xf-sent .vi{font-size:18px;color:var(--ink-2);margin-top:8px}
+.xf-body .exb{padding:16px 20px;margin-bottom:12px}
+.xf-body .exb h4{font-size:13px}
+.xf-body .exb li{font-size:17px}
+.xf-foot{display:flex;justify-content:center;padding:8px 0 12px;margin-top:auto}
+.xf-foot kbd{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
+@media (max-width:560px){.exfull{padding:16px 12px}.xf-t h2{font-size:21px}.xf-sent .en{font-size:21px}.xf-body .exb li{font-size:15.5px}}
 @media (max-width:900px){body.full .app{padding:10px}body.full .pr-meta{margin-left:0;width:100%;justify-content:space-between;gap:10px}body.full .type-card{padding:16px}body.full .prompt>span:not(.lbl){font-size:26px}body.full .words{font-size:22px}}
 @media (max-width:560px){.hpos{min-width:110px}body.full .hdone{display:none}.kb{padding:7px 10px}.kb kbd{display:none}body.full .stc{margin-left:0}}
 
@@ -897,6 +918,7 @@ function startPractice(code){
               <button class="kb" id="kSkip">Bỏ qua</button>
               <button class="kb main" id="kGo"><kbd>Enter</kbd><span id="kGoT">Kiểm tra</span></button>
               <button class="kb nav" id="kNext" title="Câu sau">›</button>
+              <button class="kb kex" id="kEx" title="Xem giải thích ngữ pháp của câu này">${ic.book}Giải thích</button>
             </div>
           </div>
         </section>
@@ -919,11 +941,12 @@ function bindPractice(){
     if(e.key==='Enter'){e.preventDefault();P.checked?(P.lastOk?go(P.idx+1):retry()):submit()}
     else if(e.key==='Tab'){e.preventDefault();hint()}
     else if(e.key===' '&&e.ctrlKey){e.preventDefault();speak()}
-    else if(e.key==='Escape'){$('#ex').classList.remove('open')}
+    else if(e.key==='Escape'){$('#ex').classList.remove('open');closeExFull()}
   };
   // màn luyện mở rộng: thanh phím tắt, ngăn giải thích, nút mở rộng / thu gọn
   $('#kPrev').onclick=()=>{if(P.idx>0)go(P.idx-1)};
   $('#kNext').onclick=()=>go(P.idx+1);
+  $('#kEx').onclick=openExFull;
   $('#kSpk').onclick=()=>{speak();inp.focus()};
   $('#kHint').onclick=hint;
   $('#kSkip').onclick=()=>go(P.idx+1);
@@ -1038,6 +1061,31 @@ function renderDots(){
   $('#dots').onclick=e=>{const b=e.target.closest('button');if(b) go(+b.dataset.j)};
 }
 const LABEL_COLOR={'Công thức':'#2f63b6','Quy tắc':'#2f63b6','Giải thích':'#6aa84f','Lưu ý khi viết':'#e5a823','Nguồn':'#8d8a93'};
+/* Giải thích ngữ pháp toàn màn hình (nút Giải thích ở thanh phím dưới) */
+function openExFull(){
+  if(!P) return;
+  const {q}=cur();
+  let xf=$('#exFull');
+  if(!xf){xf=document.createElement('div');xf.id='exFull';xf.className='exfull';xf.setAttribute('role','dialog');xf.setAttribute('aria-modal','true');document.body.appendChild(xf)}
+  const showEn=P.revealed||PREF.mode==='see';
+  xf.innerHTML=`<div class="xf-in">
+    <div class="xf-top">${ic.book.replace('viewBox','width="24" height="24" viewBox')}<div class="xf-t"><small>Câu ${P.idx+1} / ${P.items.length}</small><h2>Giải thích ngữ pháp</h2></div>
+      <button class="btn" id="xfClose" title="Đóng (Esc)">${ic.x.replace('viewBox','width="16" height="16" viewBox')} Đóng</button></div>
+    <div class="xf-sent">${showEn?`<div class="en">${esc(q.en)}</div>`:`<div class="en muted">Gõ xong câu để xem câu tiếng Anh</div>`}<div class="vi">${esc(q.vi)}</div></div>
+    <div class="xf-body">${(q.x||[]).map(([lab,items],j)=>`<div class="exb ${lab==='Nguồn'?'src':''}" style="animation-delay:${j*60}ms"><h4 style="color:${LABEL_COLOR[lab]||'var(--ink-2)'}"><i style="background:${LABEL_COLOR[lab]||'#999'}"></i>${esc(lab==='Nguồn'?'Nguồn tham khảo':lab)}</h4>
+      <ul>${items.map((t,k)=>`<li class="${k===0&&(lab==='Công thức'||lab==='Quy tắc')?'formula':''}">${esc(t)}</li>`).join('')}</ul></div>`).join('')||'<div class="empty">Câu này chưa có giải thích.</div>'}</div>
+    <div class="xf-foot"><button class="btn pri" id="xfBack">Quay lại gõ câu <kbd>Esc</kbd></button></div></div>`;
+  xf.classList.add('show');document.body.classList.add('xf-open');
+  $('#xfClose').onclick=$('#xfBack').onclick=closeExFull;
+  xf.onclick=e=>{if(e.target===xf)closeExFull()};
+  $('#xfBack').focus({preventScroll:true});
+}
+function closeExFull(){
+  const xf=$('#exFull');if(!xf||!xf.classList.contains('show')) return;
+  xf.classList.remove('show');document.body.classList.remove('xf-open');
+  if($('#inp')) $('#inp').focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#exFull')?.classList.contains('show')){e.preventDefault();closeExFull()}});
 function renderEx(open){
   const {q}=cur();
   if(!open&&!P.forceEx){
@@ -1503,7 +1551,7 @@ let ROUTE_ID=0;
 async function route(){
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const r=parts[0]||'';let html;P=null;const my=++ROUTE_ID;
-  document.body.classList.remove('full');
+  document.body.classList.remove('full');closeExFull();
   shCleanup();
   const need=r==='wrong'||(r==='go'&&parts[1]==='__wrong')?Object.keys(WRONG).map(k=>SUB[k.split('#')[0]]?.lv).filter(Boolean)
             :(r==='go'||r==='sh')&&SUB[decodeURIComponent(parts[1]||'')]?[SUB[decodeURIComponent(parts[1])].lv]:[];
