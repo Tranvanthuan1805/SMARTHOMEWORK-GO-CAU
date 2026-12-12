@@ -275,9 +275,9 @@ body.full .kfoot{display:flex;flex-direction:column;align-items:center;gap:12px;
 .ktip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);background:var(--blue-soft);padding:6px 14px;border-radius:99px}
 .ktip svg{width:16px;height:16px;color:var(--blue)}
 .kbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.kb{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink-2);transition:.15s}
+.kb{display:flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;flex:none;padding:8px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink-2);transition:.15s}
 .kb:hover{border-color:var(--blue-2);color:var(--blue)}
-.kb.main{border:2px solid var(--ink);color:var(--ink);font-weight:600;box-shadow:0 3px 0 var(--ink)}
+.kb.kmain{border:2px solid var(--ink);color:var(--ink);font-weight:600;box-shadow:0 3px 0 var(--ink)}
 .kb.nav{width:38px;height:38px;padding:0;justify-content:center;font-size:22px;line-height:1}
 body.full .ex{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);max-height:none;height:100%;border-radius:22px 0 0 22px;z-index:45;transform:translateX(105%);transition:transform .35s var(--ease);box-shadow:-20px 0 40px -20px rgba(40,35,25,.35)}
 body.full .ex.open{transform:none}
@@ -794,7 +794,7 @@ body.full .kb{height:52px;padding:0 18px;border-radius:16px;font-size:15px;font-
 body.full .kb kbd{font-size:13px;padding:2px 7px;border-radius:7px}
 body.full .kb.nav{width:52px;padding:0;border-radius:50%}
 body.full .kb.nav svg{width:20px;height:20px}
-body.full .kb.main{border:2px solid var(--blue);color:var(--blue);background:#fff;box-shadow:0 3px 0 var(--blue-bg),0 0 0 3px var(--blue-soft)}
+body.full .kb.kmain{border:2px solid var(--blue);color:var(--blue);background:#fff;box-shadow:0 3px 0 var(--blue-bg),0 0 0 3px var(--blue-soft)}
 body.full .kb.kex{color:#fff;border-color:#f08a3c;box-shadow:0 3px 0 #c2662a}
 body.full .kb.khint{display:none}
 .pz{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:rgba(251,248,242,.86);backdrop-filter:blur(3px);border-radius:inherit}
@@ -1305,7 +1305,7 @@ function startPractice(code){
               <button class="kb" id="kAns" title="Hiện đáp án kèm loại từ và phiên âm (bấm rồi thả Alt)"><kbd>Alt</kbd><span id="kAnsT">Hiện đáp án</span></button>
               <button class="kb khint" id="kHint" title="Gợi ý 1 từ"><kbd>Tab</kbd>Gợi ý</button>
               <button class="kb" id="kRe" title="Xoá và gõ lại (Ctrl + Alt)"><kbd>Ctrl</kbd><kbd>Alt</kbd>Làm lại</button>
-              <button class="kb main" id="kGo"><kbd>Enter</kbd><span id="kGoT">Kiểm tra</span></button>
+              <button class="kb kmain" id="kGo"><kbd>Enter</kbd><span id="kGoT">Kiểm tra</span></button>
               <button class="kb nav" id="kNext" title="Câu sau">${PXI.next}</button>
               <button class="kb kex" id="kEx" title="Xem giải thích ngữ pháp của câu này">${ic.book}Giải thích</button>
             </div>
