@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/latin-500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/vietnamese-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/latin-700.css">
 <style>
 :root{
   --bg:#efe8da; --panel:#f7f2e8; --card:#fbf8f2; --ink:#2b2a35; --ink-2:#5d5b66; --ink-3:#8d8a93;
@@ -537,6 +539,129 @@ body.xf-open{overflow:hidden}
 .g-win b{display:block;font-size:18px}
 .g-win small{color:var(--ink-2)}
 @media (max-width:560px){.game{height:200px}.g-tip{display:none}.g-finish{width:60px;height:92px}}
+/* ================= Giao diện mềm, chữ to kiểu ứng dụng điện thoại ================= */
+h1,h2,.hero h1,.sec-h h2,.pr-title h1,.xf-t h2,.mbox h2{font-weight:700}
+.lvcard h3,.chap-h h3,.tcard b{font-weight:700}
+.lvpill{display:none}
+.tabbar{display:none}
+/* thẻ màu pastel cho 6 cấp độ và chuyên đề */
+.road .lvcard{--c:#d7e6fa;--b:#b9d0f0;--k:#2f63b6}
+.road .lvcard:nth-child(6n+2){--c:#e7e0fb;--b:#cfc3f2;--k:#5b45b0}
+.road .lvcard:nth-child(6n+3){--c:#fde3d2;--b:#f2c6a8;--k:#b4552a}
+.road .lvcard:nth-child(6n+4){--c:#d8f1e1;--b:#b4dfc3;--k:#2e7d4f}
+.road .lvcard:nth-child(6n+5){--c:#fbefc6;--b:#ecd58c;--k:#8f6a10}
+.road .lvcard:nth-child(6n+6){--c:#f9dde7;--b:#efbfd0;--k:#a8345d}
+.road .lvcard{background:var(--c) radial-gradient(rgba(60,45,20,.09) 1.2px,transparent 1.7px) 0 0/16px 16px;border:1.5px solid var(--b);box-shadow:0 5px 0 var(--b)}
+.road .lvcard:hover{border-color:var(--b);box-shadow:0 9px 0 var(--b)}
+.road .lvcard.cur{border:2px solid var(--k);box-shadow:0 5px 0 var(--b),0 0 0 4px rgba(255,255,255,.7)}
+.road .lvcard .pbar{background:rgba(255,255,255,.7)}
+.road .lvcard .pbar i{background:var(--k)}
+.tgrid .tcard{--c:#e3edfa;--b:#c3d6ef}
+.tgrid .tcard:nth-child(5n+2){--c:#ece6fb;--b:#d3c8f1}
+.tgrid .tcard:nth-child(5n+3){--c:#fde8da;--b:#f1ccb2}
+.tgrid .tcard:nth-child(5n+4){--c:#ddf2e5;--b:#bde2ca}
+.tgrid .tcard:nth-child(5n+5){--c:#fcf1cf;--b:#ead79b}
+.tgrid .tcard{background:var(--c);border-color:var(--b);box-shadow:0 4px 0 var(--b)}
+.tgrid .tcard:hover{border-color:var(--b);box-shadow:0 7px 0 var(--b)}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .main{padding-bottom:110px}
+  body.full .main{padding-bottom:24px}
+  /* thanh trên cùng */
+  .mob-top{display:flex;align-items:center;gap:10px;padding:4px 2px 2px}
+  .mt-brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+  .mt-brand .mk{width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 3px 0 #1f4a8f;flex:none}
+  .mt-name b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+  .mt-name small{display:block;font-size:11px;letter-spacing:.2em;color:var(--blue);font-weight:500}
+  .mt-pill{display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:99px;font-weight:700;font-size:16px;flex:none}
+  .mt-pill.wrong{background:#f6b8a8;color:#7a2a1a;box-shadow:0 3px 0 #e39a87}
+  .mt-pill.wrong svg{width:22px;height:22px}
+  .mt-pill.wrong .ic,.mt-pill.wrong>span{display:contents}
+  .mt-pill.lvl{background:#f8e7a6;color:#6b4f0c;box-shadow:0 3px 0 #e8cf73}
+  /* thanh điều hướng dưới */
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(247,242,232,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
+  .tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink-2);min-height:58px;transition:background .2s}
+  .tabbar .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;box-shadow:none}
+  .tabbar svg{width:24px;height:24px}
+  .tabbar button>svg{width:26px;height:26px;margin:2px 0}
+  .tabbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabbar .on{background:var(--tan);color:var(--ink);font-weight:600;box-shadow:0 2px 0 #dcc8a2}
+  body.full .tabbar,body.xf-open .tabbar{display:none}
+  /* lời chào / hero */
+  .hero{background:var(--card);border:1.5px solid var(--line);box-shadow:0 7px 0 var(--line-2);border-radius:26px;padding:20px 20px 18px;gap:12px}
+  .hero .deco{display:none}
+  .hero h1{font-size:30px;letter-spacing:-.6px;line-height:1.15}
+  .chip{font-size:14.5px;padding:7px 12px;background:#fff;border-color:var(--line)}
+  .cta{margin-left:0;width:100%;justify-content:center;background:#c8553d;border-color:#c8553d;color:#fff;box-shadow:0 4px 0 #9c3f2c;font-size:17px;padding:14px 18px;border-radius:16px}
+  .cta:hover{box-shadow:0 5px 0 #9c3f2c}
+  /* khung mục: bỏ khung, để thẻ nổi lên nền */
+  .sheet,.sheet.tan{background:none;border:0;box-shadow:none;padding:6px 0 0}
+  .sheet .tape{display:none}
+  .sec-h{margin-bottom:14px}
+  .sec-h svg{display:none}
+  .sec-h h2{font-size:27px;letter-spacing:-.5px}
+  .sec-h .meta{font-size:13px}
+  /* thẻ cấp độ to, 2 cột */
+  .road{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .road .lvcard{border-radius:24px;padding:16px 16px 18px;min-height:250px}
+  .road .lvcard .dots,.road .lvcard .badge,.road .lvcard .go{display:none}
+  .lvpill{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.85);color:var(--k);font-weight:600;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:99px;border:1.5px solid var(--b);order:0}
+  .road .lvcard h3{font-size:22px;line-height:1.2;margin-top:14px;order:1}
+  .road .lvcard p{font-size:16px;line-height:1.45;color:var(--ink-2);margin-top:8px;min-height:0;order:2}
+  .road .lvcard .top{order:3;height:auto;margin-top:auto;padding-top:10px}
+  .road .lvcard .art{justify-content:flex-end}
+  .road .lvcard .art svg{max-width:110px;height:68px}
+  .road .lvcard:hover .art,.road .lvcard.cur .art{opacity:1}
+  .road .lvcard .st{order:4;font-size:13.5px}
+  .road .lvcard .pbar{order:5}
+  /* chuyên đề */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 14px;padding:2px 12px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;font-size:15px;padding:10px 16px;border-radius:99px;background:#fff;border-color:var(--line)}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+  .tgrid{gap:12px}
+  .tgrid .tcard{border-radius:22px;padding:14px;min-height:96px}
+  .tcard b{font-size:17px}
+  .tcard small{font-size:14px}
+  /* trang danh sách bài */
+  .pr-title h1{font-size:24px!important;line-height:1.2}
+  .pr-title small,.crumb{font-size:13.5px}
+  .back{width:44px;height:44px;border-radius:14px}
+  .btn{min-height:44px;font-size:15px;border-radius:14px}
+  .search{height:48px;border-radius:14px;min-width:0;flex:1 1 100%}
+  .search input{font-size:16px}
+  .chap-h h3{font-size:21px}
+  .lesson-h{font-size:15px}
+  .sgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sub{border-radius:20px;padding:15px 16px;box-shadow:0 4px 0 var(--line);gap:6px}
+  .sub .c{font-size:13px}
+  .sub b{font-size:17px;font-weight:600}
+  .sub .row{font-size:14px}
+  .sub .pbar{height:8px}
+  /* màn luyện */
+  .seg button,.seg.mode a{min-height:40px;font-size:14.5px}
+  .inp input{font-size:18px;height:48px}
+  .inp .send{height:48px}
+  .kb{min-height:44px;font-size:14.5px}
+  .ibtn{width:44px;height:44px}
+  .mbox{border-radius:26px}
+  .mbtns .btn{min-height:50px;font-size:16px}
+}
+@media (max-width:560px){
+  .hero h1{font-size:28px}
+  .road{gap:12px}
+  .road .lvcard{min-height:232px;padding:14px 14px 16px}
+  .road .lvcard h3{font-size:20px}
+  .road .lvcard p{font-size:15px}
+  .lvpill{font-size:12px;padding:5px 10px}
+  .sec-h h2{font-size:25px}
+  .tgrid{grid-template-columns:minmax(0,1fr)}
+  .mt-name small{display:none}
+  .mt-name b{font-size:16px}
+  .mt-pill{height:38px;padding:0 12px;font-size:15px}
+}
+@media (max-width:380px){.mt-name{display:none}.tabbar a,.tabbar button{font-size:11.5px}.road .lvcard h3{font-size:18px}}
 </style>
 </head>
 <body>
@@ -549,6 +674,7 @@ body.xf-open{overflow:hidden}
   </aside>
   <main class="main" id="main"><div class="loading"><div><i></i>Đang mở trang…</div></div></main>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Điều hướng chính"></nav>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -708,6 +834,11 @@ function renderNav(route){
     <div class="sep"></div>
     <a href="#/stats" class="${r==='stats'?'on':''}">${NAVI.stat}Tiến độ học</a>`;
   $('#meLvl').textContent='Đang học: '+currentLevel();
+  // thanh điều hướng dưới cùng trên điện thoại
+  const tb=[['#/',r===''||r==='stats',NAVI.home,'Trang chủ'],[`#/lv/${curLv||currentLevel()}`,r==='lv'||r==='go',NAVI.type,'Gõ câu'],[`#/sh/${shCode}`,r==='sh',NAVI.shadow,'Shadowing'],['#/topics',r==='topics'||r==='tp',NAVI.topic,'Ngữ pháp']];
+  $('#tabbar').innerHTML=tb.map(([h,on,i,t])=>`<a href="${h}" class="${on?'on':''}">${i}<span>${t}</span></a>`).join('')+
+    `<button id="mMenu" type="button">${ic.menu}<span>Menu</span></button>`;
+  const mt=$('#mtLvl');if(mt) mt.textContent='Cấp '+currentLevel();
 }
 function currentLevel(){
   if(LAST&&SUB[LAST.code]) return SUB[LAST.code].lv;
@@ -731,6 +862,7 @@ function viewHome(){
     const s=lvStats(L),pct=s.t?Math.round(s.d/s.t*100):0;
     const st=s.d===0?'Chưa bắt đầu':pct>=100?'Hoàn thành':`Đã học ${fmt(s.d)}/${fmt(s.t)} câu`;
     return `<a class="lvcard ${L===cl?'cur':''}" href="#/lv/${L}" style="animation:enter .5s ${i*60}ms var(--ease) both">
+      <span class="lvpill">${L} · ${fmt(s.t)} câu</span>
       <div class="top"><span class="badge ${pct>=100?'done':''}">${L}</span><span class="art">${plant(i)}</span></div>
       <span class="go">${ic.arrow}</span>
       <h3>${LEVELS[L].t}</h3><p>${LEVELS[L].d}</p>
@@ -1572,7 +1704,9 @@ async function route(){
   else if(r==='sh') html=viewShadow(decodeURIComponent(parts[1]||''));
   else html=viewHome();
   if(!html) return;
-  const mob=`<div class="mob-top"><button class="back" id="mMenu">${ic.menu}</button><b>SmartHomework</b></div>`;
+  const wN=Object.keys(WRONG).length;
+  const mob=`<div class="mob-top"><a class="mt-brand" href="#/"><span class="mk">SH</span><span class="mt-name"><b>SmartHomework</b><small>ENGLISH</small></span></a>
+    <a class="mt-pill wrong" href="#/wrong" title="Câu hay sai">${NAVI.wrong}<b>${wN}</b></a><a class="mt-pill lvl" href="#/stats" id="mtLvl">Cấp ${currentLevel()}</a></div>`;
   $('#main').innerHTML=mob+html;
   renderNav(parts);
   $('#side').classList.remove('open');
